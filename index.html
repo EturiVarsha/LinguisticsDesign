@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inside the Mind of an ADHD Kid</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; padding: 20px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; 
+            background: #000; font-family: 'Courier New', monospace; color: #0f0; line-height: 1.6; 
+        }
+        .header { 
+            text-align: center; font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 0 25px #0f0; margin: 30px 0 20px; 
+            animation: flicker 2s infinite; 
+        }
+        @keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        
+        /* Intro Section */
+        .intro { 
+            max-width: 800px; margin: 0 auto 50px; padding: 40px; text-align: center; 
+            background: rgba(0,0,0,0.7); border: 2px solid #0f0; border-radius: 15px; 
+            box-shadow: 0 0 40px rgba(0,255,0,0.3); 
+        }
+        .intro h2 { 
+            font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 20px; text-shadow: 0 0 15px #0f0; 
+        }
+        .intro p { 
+            font-size: clamp(1rem, 2.5vw, 1.2rem); margin-bottom: 20px; opacity: 0.9; 
+        }
+        .intro .highlight { 
+            background: rgba(0,255,0,0.1); padding: 15px 25px; border-left: 4px solid #0f0; 
+            border-radius: 8px; font-style: italic; 
+        }
+        
+        /* Hero TV */
+        .main-tv { 
+            position: relative; width: min(90vw, 800px); aspect-ratio: 16/9; max-height: 450px; margin: 0 auto 20px; 
+            background: linear-gradient(to bottom, #333 0%, #111 100%); border: 12px solid #444; border-radius: 15px; 
+            box-shadow: 0 0 60px rgba(0,255,0,0.5); display: none; 
+        }
+        .main-tv.active { display: block; }
+        #main-screen { position: relative; width: 100%; height: 100%; background: #0a0a0a; border-radius: 5px; overflow: hidden; }
+        .scanlines { 
+            position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,255,0,0.04) 2px 4px); 
+            pointer-events: none; z-index: 1; 
+        }
+        .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 40px rgba(0,0,0,0.8); z-index: 2; }
+        .yt-container { position: relative; width: 100%; height: 100%; }
+        .yt-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; border-radius: 5px; z-index: 3; }
+        .back-btn { 
+            background: rgba(0,255,0,0.3); border: 2px solid #0f0; color: #0f0; padding: 12px 28px; font-size: 1.1rem; 
+            cursor: pointer; border-radius: 10px; margin: 0 auto 30px; display: block; transition: all 0.3s; font-family: inherit; 
+        }
+        .back-btn:hover { background: rgba(0,255,0,0.5); box-shadow: 0 0 25px #0f0; }
+        
+        /* Video Grid */
+        .video-section { text-align: center; margin-bottom: 40px; }
+        .video-section h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin-bottom: 30px; text-shadow: 0 0 15px #0f0; }
+        .video-grid { 
+            display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; 
+        }
+        .mini-tv { 
+            position: relative; width: clamp(260px, 27vw, 340px); aspect-ratio: 16/9; 
+            background: linear-gradient(to bottom, #222 0%, #000 100%); border: 8px solid #333; border-radius: 12px; 
+            box-shadow: 0 0 25px rgba(0,255,0,0.4); overflow: hidden; cursor: pointer; transition: all 0.3s; 
+        }
+        .mini-tv:hover { transform: scale(1.02); box-shadow: 0 0 40px rgba(0,255,0,0.7); }
+        .mini-screen { position: relative; width: 100%; height: 100%; }
+        .mini-scan { 
+            position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 1px, rgba(0,255,0,0.05) 1px 3px); 
+            z-index: 1; 
+        }
+        .mini-label { 
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: clamp(0.75rem, 2vw, 0.9rem); 
+            background: rgba(0,0,0,0.9); padding: 8px 16px; border-radius: 8px; border: 1px solid #0f0; z-index: 2; 
+            white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+        }
+        
+        @media (max-width: 768px) { 
+            body { padding: 15px; } 
+            .intro { padding: 25px 20px; } 
+            .video-grid { flex-direction: column; align-items: center; gap: 25px; } 
+            .main-tv { max-height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header glitch">Inside the Mind of an ADHD Kid</div>
+    
+    <!-- Introductory Text -->
+    <section class="intro">
+        <h2>Welcome to My World</h2>
+        <p>This website gives you a glimpse into my mind—a window into the books and essays I read or write, the ideas I skim through in moments of hyperfocus.</p>
+        <p class="highlight">It's a passion project sharing knowledge I wish others had the opportunity to discover easily. No gatekeeping, just pure curiosity broadcast like old-school TV.</p>
+        <p>Dive into my ADHD-fueled explorations through these explanatory videos. Each one captures a spark from the endless mental channel-surfing.</p>
+    </section>
+    
+    <!-- Hero TV -->
+    <div class="main-tv" id="main-tv">
+        <div id="main-screen">
+            <div class="scanlines"></div>
+            <div class="vignette"></div>
+            <div class="yt-container">
+                <iframe id="main-video" src="" title="Featured Video" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+            </div>
+        </div>
+    </div>
+    <button class="back-btn" id="back-btn" onclick="showGrid()" style="display: none;">◀️ Back to All Videos</button>
+    
+    <!-- Video Grid -->
+    <section class="video-section">
+        <h3>Featured Episodes</h3>
+        <div class="video-grid">
+            <div class="mini-tv" onclick="playVideo(0)" title="Play Video 1">
+                <div class="mini-screen">
+                    <iframe src="https://www.youtube.com/embed/9pNKBEpgDr8?rel=0&modestbranding=1&mute=1&controls=0" allowfullscreen allow="autoplay"></iframe>
+                    <div class="mini-scan"></div>
+                    <div class="mini-label">ADHD Escape Room Insight</div>
+                </div>
+            </div>
+            <div class="mini-tv" onclick="playVideo(1)" title="Play Video 2">
+                <div class="mini-screen">
+                    <iframe src="https://www.youtube.com/embed/LOgGD6KdV34?rel=0&modestbranding=1&mute=1&controls=0" allowfullscreen allow="autoplay"></iframe>
+                    <div class="mini-scan"></div>
+                    <div class="mini-label">Inside the ADHD Mind</div>
+                </div>
+            </div>
+            <div class="mini-tv" onclick="playVideo(2)" title="Play Video 3">
+                <div class="mini-screen">
+                    <iframe src="https://www.youtube.com/embed/h_2-OYHkJqs?rel=0&modestbranding=1&mute=1&controls=0" allowfullscreen allow="autoplay"></iframe>
+                    <div class="mini-scan"></div>
+                    <div class="mini-label">ADHD Fully Explained</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const videoIds = ['9pNKBEpgDr8', 'LOgGD6KdV34', 'h_2-OYHkJqs'];
+        const videoTitles = ['ADHD Escape Room Insight', 'Inside the ADHD Mind', 'ADHD Fully Explained'];
+
+        function playVideo(index) {
+            const mainTv = document.getElementById('main-tv');
+            const backBtn = document.getElementById('back-btn');
+            const header = document.querySelector('.header');
+            
+            const mainIframe = document.getElementById('main-video');
+            mainIframe.src = `https://www.youtube.com/embed/${videoIds[index]}?rel=0&controls=1&fs=1&iv_load_policy=3&modestbranding=1&autoplay=1&playsinline=1`;
+            
+            header.textContent = `▶️ ${videoTitles[index]}`;
+            mainTv.classList.add('active');
+            backBtn.style.display = 'block';
+            document.documentElement.scrollTop = 0; // Smooth scroll to top
+        }
+
+        function showGrid() {
+            const mainTv = document.getElementById('main-tv');
+            const backBtn = document.getElementById('back-btn');
+            const header = document.querySelector('.header');
+            
+            document.getElementById('main-video').src = '';
+            mainTv.classList.remove('active');
+            backBtn.style.display = 'none';
+            header.textContent = 'Inside the Mind of an ADHD Kid';
+        }
+
+        setInterval(() => document.querySelector('.header').classList.toggle('glitch'), 2000);
+    </script>
+</body>
+</html>
